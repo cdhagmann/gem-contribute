@@ -7,6 +7,10 @@ require_relative "gem_contribute/errors"
 loader = Zeitwerk::Loader.for_gem
 loader.ignore("#{__dir__}/gem_contribute/version.rb")
 loader.ignore("#{__dir__}/gem_contribute/errors.rb")
+# RubyGems owns the plugin entry point and the Gem::Commands lookup path.
+# Both live under lib/, which is this loader's root.
+loader.ignore("#{__dir__}/rubygems_plugin.rb")
+loader.ignore("#{__dir__}/rubygems")
 loader.inflector.inflect(
   "cli" => "CLI",
   "github_adapter" => "GitHubAdapter"

@@ -43,6 +43,8 @@ module GemContribute
     # caller can `exit GemContribute::CLI.run(ARGV)`.
     def run(argv, stdout: $stdout, stderr: $stderr)
       argv = argv.dup
+      return print_version(stdout) if argv.include?("--version")
+
       handle_global_flags!(argv, stdout: stdout)
       dispatch(argv.shift, argv, stdout: stdout, stderr: stderr)
     end
@@ -78,6 +80,11 @@ module GemContribute
       0
     end
 
+    def print_version(stdout)
+      stdout.puts "gem-contribute #{GemContribute::VERSION}"
+      0
+    end
+
     def unknown_command(command, stderr)
       stderr.puts "gem-contribute: unknown command #{command.inspect}"
       stderr.puts USAGE
@@ -90,11 +97,6 @@ module GemContribute
     end
 
     def handle_global_flags!(argv, stdout:)
-      if argv.include?("--version")
-        stdout.puts "gem-contribute #{GemContribute::VERSION}"
-        exit 0
-      end
-
       return unless argv.delete("--refresh")
 
       Cache.new.clear!
